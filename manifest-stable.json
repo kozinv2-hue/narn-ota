@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "channel": "stable",
+  "generated_at": "2026-12-07T14:41:07Z",
+  "releases": {
+    "plc1": {
+      "version": "0.4.0",
+      "build": "91b4f8d-dirty",
+      "file": "firmware/plc1/narn_unit-0.4.0.bin",
+      "size": 589760,
+      "sha256": "6fdae02e2d392a03c2f266f90d5cdb2a954feadc3652ecde96f485202ee739bb",
+      "min_link_protocol": 14,
+      "mandatory": false,
+      "notes": "0.4.0 OTA reliability: bulk retry, duplicate cache, Begin retry, self-OTA link priority."
+    },
+    "plc2": {
+      "version": "0.4.0",
+      "build": "91b4f8d-dirty",
+      "file": "firmware/plc2/narn_plc2-0.4.0.bin",
+      "size": 1651856,
+      "sha256": "c507f9098fb265ed2fe4278767fcbf0246a50f83bac97e04386c7d65b04ea9be",
+      "min_link_protocol": 14,
+      "mandatory": false,
+      "notes": "0.4.0 OTA reliability: bulk retry, duplicate cache, Begin retry, self-OTA link priority."
+    }
+  },
+  "signature": null
+}
