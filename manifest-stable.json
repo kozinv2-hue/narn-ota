@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "stable",
-  "generated_at": "2026-12-07T17:02:02Z",
+  "generated_at": "2026-12-07T17:08:15Z",
   "releases": {
     "plc1": {
       "version": "0.5.0",
