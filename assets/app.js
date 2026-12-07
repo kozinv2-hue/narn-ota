@@ -100,7 +100,7 @@ function card(target, release, channel) {
   return article;
 }
 
-function render(manifest, channel) {
+function render(manifest, channel, signed) {
   const grid = $("release-grid");
   grid.innerHTML = "";
   state.manifest = manifest;
@@ -126,12 +126,10 @@ function render(manifest, channel) {
   });
 
   const hint = $("release-hint");
-  if (manifest.signature) {
-    hint.hidden = true;
-  } else {
-    hint.hidden = false;
-    hint.textContent = "Подпись manifest не настроена: локальный релиз без криптографической подписи.";
-  }
+  hint.hidden = false;
+  hint.textContent = signed
+    ? "Manifest подписан: ECDSA P-256, отдельный файл .sig."
+    : "Подпись manifest не найдена: файл .sig отсутствует.";
 }
 
 async function load(channel) {
@@ -144,7 +142,11 @@ async function load(channel) {
       throw new Error(`manifest-${channel}.json: HTTP ${response.status}`);
     }
     const manifest = await response.json();
-    render(manifest, channel);
+    const signatureResponse = await fetch(`manifest-${channel}.json.sig`, {
+      method: "HEAD",
+      cache: "no-store",
+    });
+    render(manifest, channel, signatureResponse.ok);
     setState(`Канал ${channel}: релиз получен.`, "ok");
   } catch (error) {
     setState(`Не удалось загрузить manifest: ${error.message}`, "error");
