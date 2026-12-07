@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NARN UNIT · Обновления прошивки</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">N</span>
+      <span class="brand-text">NARN UNIT <small>OTA</small></span>
+    </div>
+    <nav class="nav">
+      <a href="#releases">Релизы</a>
+      <a href="#how">Как обновить</a>
+      <a href="#local">Локальный сервер</a>
+    </nav>
+    <span class="local-badge" title="Сайт работает локально">LOCAL</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Канал обновлений</p>
+        <h1>Прошивки PLC1 и PLC2</h1>
+        <p class="lead">
+          Статический сайт релизов. Устройства читают manifest, проверяют SHA256
+          и обновляются через OTA-слоты. PLC1 получает образ через PLC2.
+        </p>
+      </div>
+      <div class="channel-panel">
+        <div class="tabs" role="tablist" aria-label="Канал обновлений">
+          <button class="tab active" data-channel="stable" role="tab" aria-selected="true">stable</button>
+          <button class="tab" data-channel="beta" role="tab" aria-selected="false">beta</button>
+        </div>
+        <div class="channel-meta">
+          <span id="channel-name">stable</span>
+          <span id="generated-at">—</span>
+        </div>
+        <div class="manifest-state" id="manifest-state">Загрузка manifest…</div>
+      </div>
+    </section>
+
+    <section id="releases" class="releases">
+      <div class="section-head">
+        <h2>Релизы</h2>
+        <button class="ghost" id="reload" type="button">Обновить</button>
+      </div>
+      <div class="release-grid" id="release-grid"></div>
+      <p class="hint" id="release-hint" hidden></p>
+    </section>
+
+    <section id="how" class="how">
+      <h2>Как обновить</h2>
+      <ol>
+        <li>В HMI откройте «Сервис» и введите PIN.</li>
+        <li>Нажмите «Проверить обновления» — PLC2 прочитает этот manifest по HTTPS.</li>
+        <li>Запустите обновление. PLC1 обновится первым, затем PLC2.</li>
+        <li>После перезагрузки проверьте версии и журнал событий.</li>
+      </ol>
+      <p class="hint">
+        Обновление разрешено только в Stopped. При обрыве питания устройство
+        остаётся на рабочем слоте; новый слот переключается после полной проверки.
+      </p>
+    </section>
+
+    <section id="local" class="local">
+      <h2>Локальный запуск</h2>
+      <pre><code># собрать прошивки и опубликовать релиз
+.\tools\ota\publish_local.ps1 -Build -Version 0.4.0 -Channel stable
+
+# запустить сайт
+.\tools\ota\serve_site.ps1 -Port 8080
+
+# открыть
+http://localhost:8080</code></pre>
+      <p class="hint">
+        manifest: <code>/manifest-stable.json</code><br>
+        образы: <code>/firmware/plc1/…</code> и <code>/firmware/plc2/…</code>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>NARN UNIT · локальный OTA-сайт</span>
+    <span id="footer-version">—</span>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
